@@ -18,13 +18,15 @@ import { format, parseISO } from 'date-fns'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar'
-import { Breadcrumbs } from '#/components/Bradcrumbs'
 import EditMemberDialog from '#/components/members/EditMemberDialog'
 import { ImageUpdateDialog } from '#/components/ImageUpdateDialog'
 import { toast } from 'sonner'
 import ErrorCard from '#/components/ErrorCard'
 import { AddMemberToClubDialog } from './AddMemberToClubDialog'
 import { getMyPermissions } from '#/functions/role.functions'
+import { useBreadcrumbs } from '../context/BreadcrumbContext'
+import { useEffect } from 'react'
+import { m } from '#/paraglide/messages'
 
 interface MemberProfileProps {
   memberId?: string
@@ -54,6 +56,21 @@ export default function MemberProfile({ memberId }: MemberProfileProps) {
     queryFn: () => getMyPermissions(),
   })
 
+  const { setBreadcrumbs } = useBreadcrumbs()
+
+  useEffect(() => {
+    if (isOwnProfile) {
+      setBreadcrumbs([{ label: m.my_profile() }])
+    } else {
+      setBreadcrumbs([
+        { label: m.members(), href: '/members' },
+        { label: fullName || 'Member' },
+      ])
+    }
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs, member?.first_name, member?.last_name])
+
   const canAddMembers = permissions.includes('club.members.add')
   const canRemoveMembers = permissions.includes('club.members.remove')
   const canUpdateMembersRoles = permissions.includes(
@@ -78,12 +95,6 @@ export default function MemberProfile({ memberId }: MemberProfileProps) {
         </>
       ) : (
         <>
-          <Breadcrumbs
-            routes={
-              isOwnProfile ? [] : [{ route: '/members', name: 'Members' }]
-            }
-            page={isOwnProfile ? 'My profile' : fullName}
-          />
           {/* Header */}
           <div className="flex flex-col gap-5 rounded-xl border bg-card p-6 sm:flex-row sm:items-center">
             <Avatar className="size-24 rounded-xl">

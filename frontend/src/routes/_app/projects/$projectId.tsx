@@ -3,11 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { getOneProject } from '#/functions/project.functions'
 import ClubsListTable from '#/components/clubs/ClubsListTable'
 import ErrorCard from '#/components/ErrorCard'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDebounce } from '#/hooks/use-debounce'
 import type { Country } from '#/types/country'
 import { format, parseISO } from 'date-fns'
-import { Breadcrumbs } from '#/components/Bradcrumbs'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import {
   CogIcon,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react'
 import { Skeleton } from '#/components/ui/skeleton'
 import ProjectFormDialog from '#/components/projects/ProjectFormDialog'
+import { useBreadcrumbs } from '#/components/context/BreadcrumbContext'
 
 export const Route = createFileRoute('/_app/projects/$projectId')({
   component: ProjectPage,
@@ -42,6 +42,17 @@ function ProjectPage() {
     queryFn: () => getOneProject({ data: { id: projectId } }),
   })
 
+  const { setBreadcrumbs } = useBreadcrumbs()
+
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: 'Projects', href: '/projects' },
+      { label: project?.title ?? 'Project' },
+    ])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs, project?.title])
+
   if (isError)
     return (
       <ErrorCard
@@ -59,10 +70,6 @@ function ProjectPage() {
         </>
       ) : (
         <>
-          <Breadcrumbs
-            routes={[{ route: '/projects', name: 'Projects' }]}
-            page={project.title}
-          />
           {/* Header */}
           <div className="flex flex-col gap-5 rounded-xl border bg-card p-6 sm:flex-row sm:items-center">
             <div className="flex-1 space-y-2">

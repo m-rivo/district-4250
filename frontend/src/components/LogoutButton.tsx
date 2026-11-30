@@ -1,8 +1,9 @@
 import { logout } from '#/functions/auth/auth.functions'
 import { useNavigate } from '@tanstack/react-router'
-import { Button } from './ui/button'
 import { useState } from 'react'
 import FullScreenLoader from './FullScreenLoader'
+import { SidebarMenuButton } from './ui/sidebar'
+import { LogOutIcon } from 'lucide-react'
 
 export default function LogoutButton() {
   const navigate = useNavigate()
@@ -22,14 +23,17 @@ export default function LogoutButton() {
 
   return (
     <>
-      <Button
+      <SidebarMenuButton
         type="button"
-        variant="destructive"
         onClick={handleLogout}
         disabled={isLoggingOut}
+        className="cursor-pointer"
+        tooltip="Logout"
       >
+        <LogOutIcon />
         Logout
-      </Button>
+      </SidebarMenuButton>
+
       {isLoggingOut && <FullScreenLoader />}
     </>
   )

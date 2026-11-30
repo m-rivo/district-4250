@@ -15,7 +15,6 @@ import { getOneClub, uploadLogo } from '#/functions/club.functions'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import parse from 'html-react-parser'
 import DOMPurify from 'dompurify'
-import { Breadcrumbs } from '#/components/Bradcrumbs'
 import { Skeleton } from '#/components/ui/skeleton'
 import { HN, BZ, GT } from 'country-flag-icons/react/3x2'
 import { format, parseISO } from 'date-fns'
@@ -24,12 +23,13 @@ import { FacebookIcon } from '#/components/icons/FacebookIcon'
 import { TikTokIcon } from '#/components/icons/TiktokIcon'
 import { XIcon } from '#/components/icons/XIcon'
 import MembersListTable from '#/components/members/MembersListTable'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { m } from '#/paraglide/messages'
 import ProjectsListTable from '#/components/projects/ProjectsListTable'
 import ClubFormDialog from '#/components/clubs/ClubFormDialog'
 import { toast } from 'sonner'
 import { ImageUpdateDialog } from '#/components/ImageUpdateDialog'
+import { useBreadcrumbs } from '#/components/context/BreadcrumbContext'
 
 export const Route = createFileRoute('/_app/clubs/$clubId')({
   component: ClubPage,
@@ -51,6 +51,17 @@ function ClubPage() {
     queryFn: () => getOneClub({ data: { id: clubId } }),
   })
 
+  const { setBreadcrumbs } = useBreadcrumbs()
+
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: 'Clubs', href: '/clubs' },
+      { label: club?.name ?? 'Club' },
+    ])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs, club?.name])
+
   const cleanBiography = DOMPurify.sanitize(club?.description ?? '')
 
   if (isError) return <span>Error: {error.message}</span>
@@ -64,10 +75,6 @@ function ClubPage() {
         </>
       ) : (
         <>
-          <Breadcrumbs
-            routes={[{ route: '/clubs', name: 'Clubs' }]}
-            page={club.name}
-          />
           {/* Header */}
           <div className="flex flex-col gap-5 rounded-xl border bg-card p-6 sm:flex-row sm:items-center">
             <Avatar className="size-24 rounded-xl">

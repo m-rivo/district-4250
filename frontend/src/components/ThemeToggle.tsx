@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { SidebarMenuButton } from './ui/sidebar'
+import { MoonIcon, SunIcon, SunMoonIcon } from 'lucide-react'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
@@ -68,14 +70,23 @@ export default function ThemeToggle() {
       : `Theme mode: ${mode}. Click to switch mode.`
 
   return (
-    <button
+    <SidebarMenuButton
       type="button"
       onClick={toggleMode}
       aria-label={label}
       title={label}
-      className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] shadow-[0_8px_22px_rgba(30,90,72,0.08)] transition hover:-translate-y-0.5"
+      tooltip={
+        mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark mode' : 'Light mode'
+      }
     >
-      {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'}
-    </button>
+      {mode === 'auto' ? (
+        <SunMoonIcon />
+      ) : mode === 'dark' ? (
+        <MoonIcon />
+      ) : (
+        <SunIcon />
+      )}
+      {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark mode' : 'Light mode'}
+    </SidebarMenuButton>
   )
 }

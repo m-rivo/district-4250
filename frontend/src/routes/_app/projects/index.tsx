@@ -1,7 +1,8 @@
+import { useBreadcrumbs } from '#/components/context/BreadcrumbContext'
 import ProjectFormDialog from '#/components/projects/ProjectFormDialog'
 import ProjectsListTable from '#/components/projects/ProjectsListTable'
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 
 export const Route = createFileRoute('/_app/projects/')({
@@ -14,6 +15,14 @@ function ProjectsPage() {
   const [perPage, setPerPage] = useState<number>(10)
   const [search, setSearch] = useState<string>('')
   const [dateRange, setDateRange] = useState<DateRange | undefined>()
+
+  const { setBreadcrumbs } = useBreadcrumbs()
+
+  useEffect(() => {
+    setBreadcrumbs([{ label: 'Projects' }])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs])
 
   return (
     <section className="rounded-2xl p-6 sm:p-8">

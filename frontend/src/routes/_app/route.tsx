@@ -1,5 +1,8 @@
-import Footer from '#/components/Footer'
+import { AppSidebar } from '#/components/AppSidebar'
+import { BreadcrumbProvider } from '#/components/context/BreadcrumbContext'
 import Header from '#/components/Header'
+import { SidebarInset, SidebarProvider } from '#/components/ui/sidebar'
+import { TooltipProvider } from '#/components/ui/tooltip'
 import { getCurrentUser } from '#/functions/auth/auth.functions'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
@@ -18,12 +21,18 @@ export const Route = createFileRoute('/_app')({
 
 function AppLayout() {
   return (
-    <>
-      <Header />
-      <main className="page-wrap px-4 pb-8 pt-14">
-        <Outlet />
-      </main>
-      <Footer />
-    </>
+    <BreadcrumbProvider>
+      <TooltipProvider>
+        <SidebarProvider>
+          <AppSidebar />
+          <SidebarInset>
+            <Header />
+            <main className="flex flex-1 flex-col gap-4 p-4 pt-0">
+              <Outlet />
+            </main>
+          </SidebarInset>
+        </SidebarProvider>
+      </TooltipProvider>
+    </BreadcrumbProvider>
   )
 }
