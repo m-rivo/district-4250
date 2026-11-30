@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SidebarMenuButton } from './ui/sidebar'
 import { MoonIcon, SunIcon, SunMoonIcon } from 'lucide-react'
+import { m } from '#/paraglide/messages'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
@@ -76,7 +77,11 @@ export default function ThemeToggle() {
       aria-label={label}
       title={label}
       tooltip={
-        mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark mode' : 'Light mode'
+        mode === 'auto'
+          ? 'Auto'
+          : mode === 'dark'
+            ? m.dark_mode()
+            : m.light_mode()
       }
     >
       {mode === 'auto' ? (
@@ -86,7 +91,11 @@ export default function ThemeToggle() {
       ) : (
         <SunIcon />
       )}
-      {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark mode' : 'Light mode'}
+      {mode === 'auto'
+        ? 'Auto'
+        : mode === 'dark'
+          ? m.dark_mode()
+          : m.light_mode()}
     </SidebarMenuButton>
   )
 }

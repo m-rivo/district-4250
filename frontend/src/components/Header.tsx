@@ -32,14 +32,3 @@ export default function Header() {
     </header>
   )
 }
-/* 
-  <a
-  href="https://www.instagram.com"
-  target="_blank"
-  rel="noreferrer"
-  className="hidden rounded-xl p-2 text-(--sea-ink-soft) transition hover:bg-(--link-bg-hover) hover:text-(--sea-ink) sm:block"
->
-  <span className="sr-only">Go to District 4250 Instagram</span>
-  <InstagramIcon className="h-6 w-6" />
-</a>
-*/

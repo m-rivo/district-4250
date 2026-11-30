@@ -1,29 +1,16 @@
 {
-  "Index": {
-    "title": "Bienvenido a la app web del Distrito 4250",
-    "description": "Creado por Marycarmen Rivera"
-  },
-  "Theme": {
-    "light": "Claro",
-    "dark": "Oscuro",
-    "system": "Sistema"
-  },
-  "Navigation": {
-    "menu": "Menú Principal",
-    "dashboard": "Dashboard",
-    "profile": "Mi Perfil",
-    "projects": "Proyectos",
-    "members": "Socios",
-    "clubs": "Clubs",
-    "logout": "Cerrar Sesión"
-  },
-  "Profile": {
-    "profile": "Perfil",
-    "birth_date": "Cumpleaños",
-    "age": "Edad",
-    "not_found": "No se encontró el socio con el ID \"{id}\"."
-  },
-  "Members": {
-    "members": "Socios"
-  }
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "home_page": "Inicio",
+  "members": "Socios",
+  "projects": "Proyectos",
+  "clubs": "Clubes",
+  "my_profile": "Mi perfil",
+  "welcome": "Bienvenid@",
+  "main_menu": "Menú principal",
+  "dark_mode": "Modo oscuro",
+  "light_mode": "Modo claro",
+  "logout": "Cerrar sesión",
+  "settings": "Configuraciones",
+  "welcome_to_app": "Bienvenid@ a la app del Distrito 4250!",
+  "district_4250": "Distrito 4250"
 }

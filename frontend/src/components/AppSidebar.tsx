@@ -33,7 +33,6 @@ import { useQuery } from '@tanstack/react-query'
 import { Skeleton } from './ui/skeleton'
 
 // TODO: change cog icon for image
-// TODO: change DE for ES
 
 export function AppSidebar() {
   const matchRoute = useMatchRoute()
@@ -41,8 +40,8 @@ export function AppSidebar() {
   const navItems = [
     { to: '/', label: m.home_page(), icon: HomeIcon, fuzzy: false },
     { to: '/members', label: m.members(), icon: Users2Icon, fuzzy: true },
-    { to: '/clubs', label: 'Clubs', icon: CogIcon, fuzzy: true },
-    { to: '/projects', label: 'Projects', icon: HandshakeIcon, fuzzy: true },
+    { to: '/clubs', label: m.clubs(), icon: CogIcon, fuzzy: true },
+    { to: '/projects', label: m.projects(), icon: HandshakeIcon, fuzzy: true },
     {
       to: '/my-profile',
       label: m.my_profile(),
@@ -64,7 +63,7 @@ export function AppSidebar() {
             <SidebarMenuButton asChild>
               <Link to="/">
                 <CogIcon className="text-primary" />
-                <span>District 4250</span>
+                <span>{m.district_4250()}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -73,7 +72,7 @@ export function AppSidebar() {
       <SidebarSeparator />
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Main menu</SidebarGroupLabel>
+          <SidebarGroupLabel>{m.main_menu()}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -96,7 +95,7 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
-          <SidebarGroupLabel>Settings</SidebarGroupLabel>
+          <SidebarGroupLabel>{m.settings()}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>

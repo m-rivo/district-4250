@@ -9,6 +9,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from './ui/breadcrumb'
+import { m } from '#/paraglide/messages'
 
 export function HeaderBreadcrumb() {
   const location = useLocation()
@@ -21,10 +22,10 @@ export function HeaderBreadcrumb() {
       <BreadcrumbList>
         <BreadcrumbItem>
           {isHome ? (
-            <BreadcrumbPage>Home</BreadcrumbPage>
+            <BreadcrumbPage>{m.home_page()}</BreadcrumbPage>
           ) : (
             <BreadcrumbLink asChild>
-              <Link to="/">Home</Link>
+              <Link to="/">{m.home_page()}</Link>
             </BreadcrumbLink>
           )}
         </BreadcrumbItem>

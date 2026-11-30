@@ -4,6 +4,7 @@ import { useState } from 'react'
 import FullScreenLoader from './FullScreenLoader'
 import { SidebarMenuButton } from './ui/sidebar'
 import { LogOutIcon } from 'lucide-react'
+import { m } from '#/paraglide/messages'
 
 export default function LogoutButton() {
   const navigate = useNavigate()
@@ -28,10 +29,10 @@ export default function LogoutButton() {
         onClick={handleLogout}
         disabled={isLoggingOut}
         className="cursor-pointer"
-        tooltip="Logout"
+        tooltip={m.logout()}
       >
         <LogOutIcon />
-        Logout
+        {m.logout()}
       </SidebarMenuButton>
 
       {isLoggingOut && <FullScreenLoader />}

@@ -10,11 +10,11 @@ export default function ParaglideLocaleSwitcher() {
 
   return (
     <SidebarMenuButton
-      onClick={() => setLocale(currentLocale === 'de' ? 'en' : 'de')}
-      tooltip={currentLocale === 'de' ? 'English' : 'Deutsch'}
+      onClick={() => setLocale(currentLocale === 'es' ? 'en' : 'es')}
+      tooltip={currentLocale === 'es' ? 'English' : 'Español'}
     >
       <GlobeIcon />
-      {currentLocale === 'de' ? 'English' : 'Deutsch'}
+      {currentLocale === 'es' ? 'English' : 'Español'}
     </SidebarMenuButton>
   )
 }
