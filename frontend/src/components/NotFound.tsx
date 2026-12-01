@@ -1,18 +1,21 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 
+// TODO: traducciones
+
 export function NotFound() {
   return (
-    <section>
-      <h1>404</h1>
-
-      <h2>Page not found</h2>
-
-      <p>The page you are looking for doesn't exist or may have been moved.</p>
-
-      <Button asChild>
-        <Link to="/">Go back home</Link>
-      </Button>
+    <section className="grid min-h-screen grid-cols-1">
+      <div className="flex flex-col items-center justify-center px-4 py-8 text-center">
+        <h2 className="mb-6 text-5xl font-semibold">Whoops!</h2>
+        <h3 className="mb-1.5 text-3xl font-semibold">Something went wrong</h3>
+        <p className="text-muted-foreground mb-6 max-w-sm">
+          The page you're looking for isn't found, we suggest you back to home.
+        </p>
+        <Button asChild>
+          <Link to="/">Go back home</Link>
+        </Button>
+      </div>
     </section>
   )
 }
